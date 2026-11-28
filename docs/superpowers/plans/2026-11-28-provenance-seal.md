@@ -262,6 +262,7 @@
 **Files:**
 - Create: `components/ProofLab.tsx`
 - Modify: `app/page.tsx`
+- Modify: `app/globals.css`
 
 **Depends on:** Task 1, Task 2
 **Effort:** medium

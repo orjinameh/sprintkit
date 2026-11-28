@@ -88,7 +88,8 @@
           "components/ProofLab.tsx"
         ],
         "modify": [
-          "app/page.tsx"
+          "app/page.tsx",
+          "app/globals.css"
         ],
         "test": []
       },
