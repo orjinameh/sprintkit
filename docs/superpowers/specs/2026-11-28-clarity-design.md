@@ -31,7 +31,7 @@ Paste a paragraph → click Analyze → see summary, key points, next steps, cop
 - `lib/clarity.ts` — deterministic `analyzeText(input): ClarityResult` with unit tests.
 - `lib/storage.ts` — localStorage item persistence with unit tests.
 - `components/ClarityPanel.tsx`, `components/*` — client-side UI, `'use client'` where hooks are used.
-- `next.config.ts` — `output: 'export'`, `basePath: '/sprintkit'` for GitHub Pages.
+- `next.config.ts` — `output: 'export'`, `basePath` from `NEXT_PUBLIC_BASE_PATH` (empty on root domains like Vercel, `/sprintkit` on GitHub Pages).
 - `.github/workflows/ci-deploy.yml` — test, build, deploy static export to GitHub Pages.
 
 ## Acceptance criteria

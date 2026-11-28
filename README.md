@@ -2,7 +2,9 @@
 
 A polished, zero-backend web workspace for a 24-hour hackathon build. SprintKit turns messy input into a clear plan, then keeps the sprint moving with a lightweight work tracker.
 
-**Live:** https://orjinameh.github.io/sprintkit/
+**Live:** https://sprintkit-delta.vercel.app (root domain) · https://orjinameh.github.io/sprintkit/ (GitHub Pages)
+
+Deployments on a root domain build with the default empty `basePath`; GitHub Pages builds with `NEXT_PUBLIC_BASE_PATH=/sprintkit` (set in the workflow).
 
 ## What it does
 
