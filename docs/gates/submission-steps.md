@@ -26,9 +26,14 @@ Verified vs unverified is labelled deliberately. No Devpost source, URL or sugge
 
 ## Step 1 — at reveal (automation already armed)
 
-At 2026-12-09T12:35Z an active automation re-reads the revealed problem statement and re-points the Provenance Seal module to it, keeping the motion and observed-proof mechanism. It runs `npm test && npm run build` and pushes to `orjinameh/sprintkit`. Check the repo for a new green commit before submitting.
+Two active automations handle the reveal:
 
-Devfolio's general judging guide says projects should start when the event begins and that version control is required; a single-commit or suspicious repo may be disqualified. **Rewrite the paste-ready description to answer the revealed challenge — do not submit the pre-reveal wording unchanged** (see `submission-draft.md`, reuse disclosure).
+- **2026-12-09T12:35Z** — `aut_223a47c52001QLDhzuY5C4q567` runs `npm run fetch:challenge -- --require-reveal`, quotes the verbatim problem from Devfolio's live GraphQL `hackathons` route and microsite, re-points the Provenance Seal module to it (keeping the motion and observed-proof mechanism where the challenge allows), **updates the existing paste sheet**, then runs `npm test && npm run build` and pushes to `orjinameh/sprintkit`.
+- **2026-12-09T15:00Z** — `aut_223a4953f001SKKm1uOJn65dar` reconciles that paste sheet with the final code, re-verifies both live URLs, records the result in the gate ledger and pushes.
+
+Check the repo for a new green commit and read `docs/resources/2026-12-09-promptwaves/challenge.md` before submitting. If either automation stalls, run `npm run fetch:challenge` yourself and quote the fresh candidate before any rewrite.
+
+Devfolio's general judging guide says projects should start when the event begins and that version control is required; a single-commit or suspicious repo may be disqualified. **Do not submit the pre-reveal wording unchanged** — verify the final `submission-draft.md` answers the revealed challenge (see also its reuse disclosure).
 
 ## Step 2 — finish the video (human watch gate, then upload)
 
