@@ -35,8 +35,10 @@ Verbatim: "Developers, designers, students, AI enthusiasts, makers, and anyone w
 **GAP — none published.** Single secret challenge; no sponsor SDK/protocol facts available. `sponsors/*` section of the resource pack is therefore empty by design, not by omission.
 
 ## Competition field (E3 — GraphQL registration count, fetched 2026-11-28)
-- 233 registered at capture time. Low field relative to HackOdisha 6.0 (2,147) — better odds per entrant.
+- **235 registered** in the live GraphQL probe (`participants_count: 235`). The earlier campaign kickoff said 233 — both values are recorded in `docs/resources/2026-11-28-promptwaves/event.md`; the live value is used, with no silent harmonisation. Low field relative to HackOdisha 6.0 (2,147) — better odds per entrant.
+- Team size: **1–5** (E3, resource pack). `apply_mode: both`. Timezone `Asia/Calcutta`. Contact `events@jsmynlabs.in` (env-var-safe: no secret).
 - Eligibility: no country restriction found in the microsite or GraphQL (E3 for "not stated"; Nigeria not excluded).
+- Live microsite payload: `tracks: []`, `judges: []`, `sponsor_tiers: []`, theme `"No Restrictions"` — confirming the gaps above rather than an extraction omission.
 
 ## Submission format
 **GAP** — no submission-format requirements were present on the microsite capture. The builder handles submissions; this pipeline does not.
