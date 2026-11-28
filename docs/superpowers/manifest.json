@@ -37,7 +37,7 @@
       "commit": "T1: deterministic rules, request observer and seal state",
       "human_gate": false,
       "allow_empty": false,
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "provenance:2",
@@ -71,7 +71,7 @@
       "commit": "T2: Provenance Seal motion and five interaction states",
       "human_gate": false,
       "allow_empty": false,
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "provenance:3",
@@ -110,7 +110,7 @@
       "commit": "T3: Proof Lab page with fixture and falsifiable counter",
       "human_gate": false,
       "allow_empty": false,
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "provenance:4",
@@ -137,7 +137,7 @@
       "commit": "T4: README for Provenance Seal",
       "human_gate": false,
       "allow_empty": false,
-      "status": "done",
+      "status": "pending",
       "model_tier": "fast"
     },
     {
@@ -178,7 +178,7 @@
       "commit": "T5: reach every seal state from first load",
       "human_gate": false,
       "allow_empty": false,
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "provenance:6",
@@ -210,7 +210,36 @@
       "commit": "T6: restore work tracker as secondary surface",
       "human_gate": false,
       "allow_empty": false,
-      "status": "done"
+      "status": "pending"
+    },
+    {
+      "id": "provenance:7",
+      "subsystem": "provenance",
+      "title": "7",
+      "plan": "docs/superpowers/plans/2026-11-28-provenance-seal.md",
+      "depends_on": [
+        "provenance:5"
+      ],
+      "effort": "low",
+      "files": {
+        "create": [
+          "lib/design-contract.test.ts"
+        ],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "a Vitest suite asserting AC-D2\u2026AC-D5 against source"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "npx vitest run lib/design-contract.test.ts && npm test && npm run build",
+        "expect": "PASS"
+      },
+      "commit": "T7: design and motion contract test",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
     }
   ]
 }

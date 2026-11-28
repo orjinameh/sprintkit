@@ -558,3 +558,68 @@
 
 - [ ] **Step 5: Commit (kernel-performed — no agent runs this)**
       Message: `T6: restore work tracker as secondary surface`
+
+---
+
+### Task 7: Design & motion contract test
+
+**Files:**
+- Create: `lib/design-contract.test.ts`
+
+**Depends on:** Task 5
+**Effort:** low
+**Provides:** a Vitest suite asserting AC-D2…AC-D5 against source
+**Requires:** none
+
+- [ ] **Step 1: Write the failing contract assertion**
+      Run: `test -f lib/design-contract.test.ts`
+      Expected: FAIL — the design-contract test does not exist yet. The contract it will enforce is AC-D2…AC-D5, listed in the test code below.
+
+- [ ] **Step 2: Run to confirm it fails**
+      Run: `test -f lib/design-contract.test.ts`
+      Expected: FAIL — `lib/design-contract.test.ts` not found
+
+- [ ] **Step 3: Minimal implementation**
+      Create `lib/design-contract.test.ts` with this exact content:
+      ```ts
+      import { readFileSync } from 'node:fs';
+      import { resolve } from 'node:path';
+      import { describe, expect, it } from 'vitest';
+
+      const css = readFileSync(resolve(process.cwd(), 'app/globals.css'), 'utf8');
+      const seal = readFileSync(resolve(process.cwd(), 'components/ProvenanceSeal.tsx'), 'utf8');
+      const lab = readFileSync(resolve(process.cwd(), 'components/ProofLab.tsx'), 'utf8');
+
+      describe('design & motion contract', () => {
+        it('exposes the five seal states through data-state', () => {
+          for (const state of ['empty', 'transforming', 'sealed', 'cracked', 'error']) {
+            expect(seal).toContain(`'${state}'`);
+          }
+          expect(seal).toContain('data-state={state}');
+        });
+        it('defines the named seal-drop, seal-crack and slip-unfurl keyframes', () => {
+          expect(css).toContain('@keyframes seal-drop');
+          expect(css).toContain('@keyframes seal-crack');
+          expect(css).toContain('@keyframes slip-unfurl');
+          expect(css).toContain("data-state='cracked'");
+        });
+        it('provides a 120ms reduced-motion fallback', () => {
+          expect(css).toContain('@media (prefers-reduced-motion: reduce)');
+          expect(css).toMatch(/animation-duration:\s*120ms/);
+        });
+        it('renders the seal from first load and offers the falsifying control', () => {
+          expect(lab).toContain('result ?? EMPTY_RESULT');
+          expect(lab).toContain('Simulate remote call');
+          expect(lab).toContain('observeRequestsDuring');
+        });
+      });
+      ```
+
+      Do not weaken any assertion; do not edit the source files this test inspects. If an assertion fails, report BLOCKED with the exact missing contract — that is a real design regression, not a test problem.
+
+- [ ] **Step 4: Run to confirm it passes**
+      Run: `npx vitest run lib/design-contract.test.ts && npm test && npm run build`
+      Expected: PASS — 4 design tests, 30 tests total, static export clean
+
+- [ ] **Step 5: Commit (kernel-performed — no agent runs this)**
+      Message: `T7: design and motion contract test`
