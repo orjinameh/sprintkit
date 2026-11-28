@@ -1,4 +1,5 @@
 import ProofLab from '@/components/ProofLab';
+import WorkItems from '@/components/WorkItems';
 
 export default function Page() {
   return (
@@ -11,6 +12,9 @@ export default function Page() {
         </div>
       </header>
       <ProofLab />
+      <div className="dashboard-grid secondary-surface">
+        <WorkItems />
+      </div>
     </main>
   );
 }
