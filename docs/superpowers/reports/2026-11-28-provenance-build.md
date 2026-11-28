@@ -15,9 +15,10 @@ The single idea selected by idea-forge (`I-038`, committed brief `d42f5bf`) is l
 | T5 seal states | `a3dee75` | 26/26 tests, `data-state="empty"` in `out/index.html` |
 | T6 tracker | `2a81923` | 26/26 tests, tracker markup in `out/index.html` |
 | T4 README | `f3b8297` | 26/26 tests, all eight required headings |
-| radar + status | `80aacf7`, `f227809` | 26/26 tests, export clean, manifest validates 6 tasks / 0 errors |
+| T7 design contract | `ed65142` | 4 design tests, 30/30 total, static export clean |
+| radar + status | `80aacf7`, `f227809` | export clean, manifest validates 7 tasks / 0 errors |
 
-**Final gate:** `npm test && npm run build` → 3 files / 26 tests passed, Next.js 15.5.29 static export 4/4 pages, 2/2 exported.
+**Final gate:** `npm test && npm run build` → 4 files / 30 tests passed, Next.js 15.5.29 static export 4/4 pages, 2/2 exported.
 
 ## Live verification (2026-11-28)
 - <https://sprintkit-delta.vercel.app> → HTTP 200, serves `Proof, not a promise.`, `Simulate remote call`, `No transform yet`, `seal-panel`.
