@@ -49,7 +49,13 @@ for (const scene of SCENES) {
   const at = cursor + 0.5;
   const target = resolve(QC, `scene_${scene.id}.jpg`);
   run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(at), '-i', FINAL, '-frames:v', '1', '-q:v', '2', target]);
-  report.frames[scene.id] = { atSeconds: at, path: `qc/scene_${scene.id}.jpg` };
+  const stats = run('ffmpeg', [
+    '-loglevel', 'info', '-i', target,
+    '-vf', 'signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-',
+    '-f', 'null', '-',
+  ]);
+  const yavg = Number((stats.match(/lavfi\.signalstats\.YAVG=([\d.]+)/) ?? [])[1] ?? NaN);
+  report.frames[scene.id] = { atSeconds: at, path: `qc/scene_${scene.id}.jpg`, meanLuma: yavg, nonBlank: Number.isFinite(yavg) && yavg > 10 };
   cursor += scene.seconds;
 }
 run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', '1', '-i', FINAL, '-frames:v', '1', '-q:v', '2', resolve(QC, 'scene_TITLE.jpg')]);
@@ -77,6 +83,9 @@ const failures = [];
 if (!report.withinTolerance) failures.push(`duration ${duration}s outside ±10% of ${EXPECTED}s`);
 if (video?.width !== 1920 || video?.height !== 1080) failures.push('not 1080p');
 if (!audio) failures.push('no audio stream');
+for (const [id, frame] of Object.entries(report.frames)) {
+  if (!frame.nonBlank) failures.push(`blank/unreadable keyframe for ${id}`);
+}
 if (failures.length) {
   console.error(`QC FAIL: ${failures.join('; ')}`);
   process.exitCode = 1;

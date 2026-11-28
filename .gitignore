@@ -13,6 +13,7 @@ demo/qc/
 demo/.remotion/
 demo/.venv/
 demo/public/
+demo/*.log
 .env
 .env.*
 !.env.example

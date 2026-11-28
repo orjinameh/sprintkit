@@ -16,7 +16,7 @@ Composed from the architect's pack (`docs/resources/2026-11-28-promptwaves/event
 | Demo video URL | `TBD-post-build: demo video URL` — resolved by demo-studio into `docs/demo/2026-11-28-demo-script.md` §7 and this row |
 | Source / repo URL | <https://github.com/orjinameh/sprintkit> (PUBLIC) |
 | Live demo URL | <https://sprintkit-delta.vercel.app> · <https://orjinameh.github.io/sprintkit/> |
-| Screenshots | First image becomes the Devfolio cover: use `demo/qc/scene_S3.jpg` (money shot) plus a clean app screenshot from the live URL |
+| Screenshots | First image becomes the Devfolio cover: `docs/gates/assets/cover.png` (seeded thread + cracked seal, generated from the static export); optionally add `demo/qc/scene_S3.jpg` (money shot frame) |
 | Team | Solo — Devfolio account name `TBD-post-build: logged-in Devfolio identity`; GitHub `orjinameh`; team size allowed 1–5 |
 | Contact | `TBD-post-build: user's Devfolio account email` (do not invent an address) |
 | Built with | Next.js 15 App Router · TypeScript · React 19 · Vitest · plain CSS · static export; no paid API, no backend, no live model |

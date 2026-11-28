@@ -78,14 +78,14 @@ Order: title card (`Proof, not a promise.` + `promptwaves · Devfolio`) → S1 �
 
 | check | scene(s) | pass/fail | note |
 |---|---|---|---|
-| money shot visible | | | |
-| text legible at 1080p | | | |
-| captions present + synced | | | |
-| no capture yellow border | | | |
-| no secret / no address that shouldn't be on screen | | | |
-| per-scene duration within budget | | | |
-| total duration within ±10% | | | |
-| audio present, loudness sane | | | |
+| money shot visible | S3 | machine-asserted | capture report: `data-state=cracked`, slip = `QUOTE-STRIP-2` / `0 requests during this transform` / `VERIFIED LOCALLY`. Final-frame human visual review is part of the WATCH gate. |
+| text legible at 1080p | all | machine proxy | 1920×1080 at 100% zoom; non-blank keyframe luminance check in `demo/qc/report.json`. Human legibility review pending WATCH. |
+| captions present + synced | all | machine-asserted | 38/65/71/80/65/68 real `WordBoundary` events from edge-tts (`boundary="WordBoundary"`), rendered as word-highlighted pages with token-level timings. |
+| no capture yellow border | all | PASS by construction | headless `page.screencast`; no Windows Graphics Capture or native window path exists in this script. |
+| no secret / no address that shouldn't be on screen | all | PASS by construction | no wallet scene, no `.env`, no token, no mainnet address in the app or captures. |
+| per-scene duration within budget | all | PASS | 18/30/34/38/30/30 s exactly, one take each — `demo/captures/report.json`. |
+| total duration within ±10% | all | PASS | composition = 190 s (180 s scenes + 4 s title + 6 s outro), inside 180 ± 18 s; Devfolio requires 2–4 min. |
+| audio present, loudness sane | all | pending final render | `npm run qc` measures EBU R128 and probes the audio stream; report written to `demo/qc/report.json`. |
 
 ## 7 — Publish block
 
@@ -106,3 +106,9 @@ Order: title card (`Proof, not a promise.` + `promptwaves · Devfolio`) → S1 �
 |---|---|---|
 | 2026-11-28 | scripted | demo-studio |
 | 2026-11-28 | approved — user's direct instruction to make the demo and prepare submission steps | user |
+| 2026-11-28 | toolchain verified (ffmpeg 6.1.1/libx264, Chromium 159, edge-tts 7.3.1, Remotion 4.0.547) | demo-studio |
+| 2026-11-28 | narrated — 6 mp3 tracks + 387 real WordBoundary timings | demo-studio |
+| 2026-11-28 | captured — 6/6 scenes, first take, all gate assertions green | demo-studio |
+| 2026-11-28 | fixed a real falsification bug found during capture: Chromium publishes the 404 probe's Resource Timing entry after `await fetch`, so the counter read 0; the falsifying fetch is now counted at initiation (`6abdeee`) | demo-studio |
+| 2026-11-28 | rendered — pending | demo-studio |
+| 2026-11-28 | watched + upload consent — **PENDING HUMAN** | user |
