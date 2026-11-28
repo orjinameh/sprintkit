@@ -13,7 +13,7 @@ Registration: closes Dec 8, 2026 — **user action required**
 - Team: TBD-post-build: user's Devfolio handle
 - Tech stack: React 19, TypeScript, Vite 7, Vitest, localStorage
 - Public repo URL: TBD-post-build:GitHub repository
-- Live demo URL: TBD-post-build:deployed static site
+- Live demo URL: https://orjinameh.github.io/sprintkit/ (auto-deployed from `main`)
 - Demo video URL: TBD-post-build:YouTube upload (under 3 minutes)
 - Code repository: TBD-post-build:public GitHub URL
 - Description: TBD-post-build:final problem statement + solution
