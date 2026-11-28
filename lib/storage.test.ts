@@ -1,5 +1,13 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { createId, loadItems, relativeTime, saveItems, STORAGE_KEY } from './storage';
+import {
+  createId,
+  exportItems,
+  importItems,
+  loadItems,
+  relativeTime,
+  saveItems,
+  STORAGE_KEY,
+} from './storage';
 import type { Item } from './types';
 
 const store = new Map<string, string>();
@@ -46,5 +54,42 @@ describe('storage', () => {
 
   it('formats recent timestamps', () => {
     expect(relativeTime(new Date().toISOString())).toBe('just now');
+  });
+});
+
+describe('export/import', () => {
+  it('round-trips items as pretty-printed JSON', () => {
+    const json = exportItems([sample]);
+    expect(json).toBe(JSON.stringify([sample], null, 2));
+    expect(importItems(json)).toEqual([sample]);
+  });
+
+  it('returns an empty list for malformed JSON', () => {
+    expect(importItems('{bad json')).toEqual([]);
+  });
+
+  it('rejects items with invalid fields', () => {
+    const invalidItems = [
+      { ...sample, id: 42 },
+      { ...sample, title: 7 },
+      { ...sample, status: 'archived' },
+      { ...sample, priority: 'urgent' },
+      { ...sample, createdAt: 'yesterday' },
+      { ...sample, updatedAt: 123 },
+      null,
+      'not an item',
+    ];
+    for (const invalid of invalidItems) {
+      expect(importItems(JSON.stringify([invalid]))).toEqual([]);
+    }
+  });
+
+  it('handles empty arrays', () => {
+    expect(exportItems([])).toBe('[]');
+    expect(importItems('[]')).toEqual([]);
+  });
+
+  it('rejects JSON that is not an array of items', () => {
+    expect(importItems(JSON.stringify({ items: [sample] }))).toEqual([]);
   });
 });

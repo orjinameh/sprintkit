@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import { createId, loadItems, relativeTime, saveItems } from '@/lib/storage';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createId, exportItems, importItems, loadItems, relativeTime, saveItems } from '@/lib/storage';
 import type { Item, ItemStatus } from '@/lib/types';
 
 const SEEDED_ITEMS: Item[] = [
@@ -50,6 +50,8 @@ function makeItem(title: string, notes: string, priority: Item['priority']): Ite
   };
 }
 
+type StatusMessage = { text: string; error: boolean };
+
 export default function WorkItems() {
   const [items, setItems] = useState<Item[]>([]);
   const [query, setQuery] = useState('');
@@ -57,6 +59,9 @@ export default function WorkItems() {
   const [notes, setNotes] = useState('');
   const [priority, setPriority] = useState<Item['priority']>('medium');
   const [loaded, setLoaded] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<StatusMessage | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const stored = loadItems();
@@ -67,6 +72,17 @@ export default function WorkItems() {
   useEffect(() => {
     if (loaded) saveItems(items);
   }, [items, loaded]);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -101,6 +117,53 @@ export default function WorkItems() {
 
   function deleteItem(id: string) {
     setItems((prev) => prev.filter((item) => item.id !== id));
+  }
+
+  function exportCurrentItems() {
+    const blob = new Blob([exportItems(items)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'sprintkit-items.json';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    setStatusMessage({ text: `Exported ${items.length} item${items.length === 1 ? '' : 's'}.`, error: false });
+  }
+
+  function importFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const json = typeof reader.result === 'string' ? reader.result : '';
+      let raw: unknown = null;
+      try {
+        raw = JSON.parse(json);
+      } catch {
+        raw = null;
+      }
+      if (!Array.isArray(raw)) {
+        setStatusMessage({ text: 'Import failed: file is not a JSON item list.', error: true });
+        return;
+      }
+      const imported = importItems(json);
+      if (imported.length !== raw.length) {
+        setStatusMessage({ text: 'Import failed: one or more items have invalid fields.', error: true });
+        return;
+      }
+      setItems(imported);
+      setStatusMessage({
+        text: `Imported ${imported.length} item${imported.length === 1 ? '' : 's'}.`,
+        error: false,
+      });
+    };
+    reader.onerror = () => {
+      setStatusMessage({ text: 'Import failed: could not read the file.', error: true });
+    };
+    reader.readAsText(file);
   }
 
   return (
@@ -158,15 +221,37 @@ export default function WorkItems() {
         <label className="field search-field">
           <span className="field-label">Search</span>
           <input
+            ref={searchRef}
             className="input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by title, notes, status, or priority"
+            placeholder="Search by title, notes, status, or priority (Ctrl/Cmd+K)"
             aria-label="Search work items"
           />
         </label>
         <p className="muted count">{filtered.length} item{filtered.length === 1 ? '' : 's'}</p>
+        <div className="toolbar-actions">
+          <button type="button" className="button ghost" onClick={exportCurrentItems}>
+            Export
+          </button>
+          <button type="button" className="button ghost" onClick={() => fileRef.current?.click()}>
+            Import
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept=".json,application/json"
+            hidden
+            onChange={importFile}
+            aria-label="Import items from JSON file"
+          />
+        </div>
       </div>
+      {statusMessage ? (
+        <p className={`import-status ${statusMessage.error ? 'error' : 'success'}`} role="status" aria-live="polite">
+          {statusMessage.text}
+        </p>
+      ) : null}
 
       <div className="table-wrap">
         <table className="items-table">
