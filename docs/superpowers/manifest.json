@@ -59,6 +59,18 @@
       "requires": [],
       "commit": "T5: CI, Pages deploy and README",
       "human_gate": false
+    },
+    {
+      "id": "T6",
+      "depends_on": ["T4"],
+      "files": ["components/ClarityPanel.tsx", "app/globals.css"],
+      "gate": "npm test && npm run build",
+      "effort": "high",
+      "model_tier": "standard",
+      "provides": ["components/ClarityPanel.tsx implements empty, analyzing, success, copied, error states with a 900ms keyframed transform/opacity cascade and reduced-motion crossfade"],
+      "requires": ["app/page.tsx renders ClarityPanel + work-item dashboard with search, theme toggle, and seeded items"],
+      "commit": "T6: Clarity Cascade motion and interaction states",
+      "human_gate": false
     }
   ]
 }

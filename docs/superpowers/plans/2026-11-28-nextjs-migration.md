@@ -79,3 +79,19 @@ Steps:
 1. Rewrite `.github/workflows/ci-deploy.yml` for Next.js: `npm ci`, `npm test`, `npm run build`, upload `out/` with `actions/upload-pages-artifact@v3`, deploy with `actions/deploy-pages@v4`; permissions `contents: read`, `pages: write`, `id-token: write`.
 2. Rewrite `README.md` for the Next.js app: what it does, stack, commands (`npm install`, `npm run dev`, `npm test`, `npm run build`), live URL `https://orjinameh.github.io/sprintkit/`, and the note that it adapts when the promptwaves challenge drops. Do not mention submissions or demo videos. Do not mention Vite.
 3. Run the gate. Fix until green. Commit only declared files.
+
+## Task T6 — Design & Motion: The Clarity Cascade
+**Effort:** high
+**Provides:** components/ClarityPanel.tsx implements empty, analyzing, success, copied, error states with a 900ms keyframed transform/opacity cascade and reduced-motion crossfade
+**Requires:** app/page.tsx renders ClarityPanel + work-item dashboard with search, theme toggle, and seeded items
+**Files:** components/ClarityPanel.tsx, app/globals.css
+**Run:** npm test && npm run build
+**Expected:** 16+ tests green, static export built, cascade defined in CSS and asserted with data-state
+**Commit:** T6: Clarity Cascade motion and interaction states
+
+Steps:
+1. Rewrite `components/ClarityPanel.tsx` to implement the five states declared in the spec: `empty` (with Try sample), `analyzing` (shimmer skeleton, 420 ms), `success` (cascade), `copied` (button completion + toast), `error` (empty-input inline message) — expose the current state as `data-state` on the panel root for deterministic testing.
+2. Trigger analysis on Analyze click and Ctrl/Cmd+Enter. Keep the local `analyzeText` call and the existing copy behavior.
+3. In `app/globals.css`, implement the named cascade: input dims/scales to 0.98, a scan line sweeps left→right, then result cards rise 18px and fan in with 90 ms stagger; easing `cubic-bezier(0.2, 1.4, 0.3, 1)`; total 900 ms; animate `transform`/`opacity` only.
+4. Add `@media (prefers-reduced-motion: reduce)` that replaces the cascade with a 120 ms crossfade and keeps all information visible. Add visible focus rings and a non-colour error indicator.
+5. Run the gate. Fix until green. Commit only declared files.
