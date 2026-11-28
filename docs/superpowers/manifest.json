@@ -37,7 +37,7 @@
       "commit": "T1: deterministic rules, request observer and seal state",
       "human_gate": false,
       "allow_empty": false,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "provenance:2",
@@ -71,7 +71,7 @@
       "commit": "T2: Provenance Seal motion and five interaction states",
       "human_gate": false,
       "allow_empty": false,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "provenance:3",
@@ -110,7 +110,7 @@
       "commit": "T3: Proof Lab page with fixture and falsifiable counter",
       "human_gate": false,
       "allow_empty": false,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "provenance:4",
@@ -137,7 +137,7 @@
       "commit": "T4: README for Provenance Seal",
       "human_gate": false,
       "allow_empty": false,
-      "status": "pending",
+      "status": "done",
       "model_tier": "fast"
     },
     {
@@ -178,7 +178,7 @@
       "commit": "T5: reach every seal state from first load",
       "human_gate": false,
       "allow_empty": false,
-      "status": "pending"
+      "status": "done"
     },
     {
       "id": "provenance:6",
@@ -210,7 +210,7 @@
       "commit": "T6: restore work tracker as secondary surface",
       "human_gate": false,
       "allow_empty": false,
-      "status": "pending"
+      "status": "done"
     }
   ]
 }
