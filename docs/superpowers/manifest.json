@@ -1,76 +1,143 @@
 {
+  "project": "sprintkit",
+  "spec": "docs/superpowers/specs/2026-11-28-provenance-seal-design.md",
+  "subsystems": [
+    "provenance"
+  ],
   "tasks": [
     {
-      "id": "T1",
+      "id": "provenance:1",
+      "subsystem": "provenance",
+      "title": "1",
+      "plan": "docs/superpowers/plans/2026-11-28-provenance-seal.md",
       "depends_on": [],
-      "files": ["package.json", "tsconfig.json", "next.config.ts", "next-env.d.ts", "app/layout.tsx", "app/page.tsx", "app/globals.css", ".gitignore"],
-      "gate": "npm install && npm run build",
-      "effort": "low",
-      "model_tier": "fast",
-      "provides": ["package.json scripts {dev,build,test}; next.config.ts with output export and basePath; app/layout.tsx; app/page.tsx; app/globals.css"],
-      "requires": [],
-      "commit": "T1: Next.js foundation with static export",
-      "human_gate": false
-    },
-    {
-      "id": "T2",
-      "depends_on": ["T1"],
-      "files": ["lib/clarity.ts", "lib/clarity.test.ts"],
-      "gate": "npx vitest run lib/clarity.test.ts",
-      "effort": "medium",
-      "model_tier": "standard",
-      "provides": ["export interface ClarityResult { summary: string; keyPoints: string[]; actions: string[]; response: string; source: 'local-heuristic' | 'model' }; export function analyzeText(input: string): ClarityResult"],
-      "requires": [],
-      "commit": "T2: Clarity analysis engine with tests",
-      "human_gate": false
-    },
-    {
-      "id": "T3",
-      "depends_on": ["T1"],
-      "files": ["lib/storage.ts", "lib/storage.test.ts", "lib/types.ts"],
-      "gate": "npx vitest run lib/storage.test.ts",
-      "effort": "low",
-      "model_tier": "fast",
-      "provides": ["export type ItemStatus = 'new' | 'in-progress' | 'done'; export interface Item {...}; export function loadItems(): Item[]; export function saveItems(items: Item[]): void; export function createId(): string; export function relativeTime(iso: string): string"],
-      "requires": [],
-      "commit": "T3: Storage helpers with tests",
-      "human_gate": false
-    },
-    {
-      "id": "T4",
-      "depends_on": ["T2", "T3"],
-      "files": ["app/page.tsx", "components/ClarityPanel.tsx", "components/WorkItems.tsx", "app/globals.css"],
-      "gate": "npm test && npm run build",
-      "effort": "medium",
-      "model_tier": "standard",
-      "provides": ["app/page.tsx renders ClarityPanel + work-item dashboard with search, theme toggle, and seeded items"],
-      "requires": ["export interface ClarityResult { summary: string; keyPoints: string[]; actions: string[]; response: string; source: 'local-heuristic' | 'model' }; export function analyzeText(input: string): ClarityResult", "export type ItemStatus = 'new' | 'in-progress' | 'done'; export interface Item {...}; export function loadItems(): Item[]; export function saveItems(items: Item[]): void; export function createId(): string; export function relativeTime(iso: string): string"],
-      "commit": "T4: Clarity UI, work items and theme toggle",
-      "human_gate": false
-    },
-    {
-      "id": "T5",
-      "depends_on": ["T4"],
-      "files": [".github/workflows/ci-deploy.yml", "README.md"],
-      "gate": "npm test && npm run build",
-      "effort": "low",
-      "model_tier": "fast",
-      "provides": [".github/workflows/ci-deploy.yml", "README.md"],
-      "requires": [],
-      "commit": "T5: CI, Pages deploy and README",
-      "human_gate": false
-    },
-    {
-      "id": "T6",
-      "depends_on": ["T4"],
-      "files": ["components/ClarityPanel.tsx", "app/globals.css"],
-      "gate": "npm test && npm run build",
       "effort": "high",
-      "model_tier": "standard",
-      "provides": ["components/ClarityPanel.tsx implements empty, analyzing, success, copied, error states with a 900ms keyframed transform/opacity cascade and reduced-motion crossfade"],
-      "requires": ["app/page.tsx renders ClarityPanel + work-item dashboard with search, theme toggle, and seeded items"],
-      "commit": "T6: Clarity Cascade motion and interaction states",
-      "human_gate": false
+      "files": {
+        "create": [
+          "lib/provenance.ts"
+        ],
+        "modify": [],
+        "test": [
+          "lib/provenance.test.ts"
+        ]
+      },
+      "provides": [
+        "export type RuleId = 'QUOTE-STRIP-2' | 'SIG-STRIP-1' | 'WS-COLLAPSE-1'",
+        "export interface RuleResult { output: string; fired: RuleId[] }",
+        "export function runRules(input: string): RuleResult",
+        "export interface Observed<T> { result: T; count: number }",
+        "export function observeRequestsDuring<T>(work: () => T | Promise<T>, countNow?: () => number): Promise<Observed<T>>",
+        "export function sealState(result: RuleResult | null, phase: 'idle' | 'working' | 'ready', cracked: boolean, blocked: boolean): 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "npx vitest run lib/provenance.test.ts",
+        "expect": "PASS"
+      },
+      "commit": "T1: deterministic rules, request observer and seal state",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "provenance:2",
+      "subsystem": "provenance",
+      "title": "2",
+      "plan": "docs/superpowers/plans/2026-11-28-provenance-seal.md",
+      "depends_on": [
+        "provenance:1"
+      ],
+      "effort": "high",
+      "files": {
+        "create": [
+          "components/ProvenanceSeal.tsx"
+        ],
+        "modify": [
+          "app/globals.css"
+        ],
+        "test": []
+      },
+      "provides": [
+        "export default function ProvenanceSeal(props: { result: RuleResult; state: 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'; count: number; onCrack: () => void }): JSX.Element"
+      ],
+      "requires": [
+        "export function sealState(result: RuleResult | null, phase: 'idle' | 'working' | 'ready', cracked: boolean, blocked: boolean): 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'",
+        "export interface RuleResult { output: string; fired: RuleId[] }"
+      ],
+      "gate": {
+        "run": "npm test && npm run build",
+        "expect": "PASS"
+      },
+      "commit": "T2: Provenance Seal motion and five interaction states",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "provenance:3",
+      "subsystem": "provenance",
+      "title": "3",
+      "plan": "docs/superpowers/plans/2026-11-28-provenance-seal.md",
+      "depends_on": [
+        "provenance:1",
+        "provenance:2"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [
+          "components/ProofLab.tsx"
+        ],
+        "modify": [
+          "app/page.tsx"
+        ],
+        "test": []
+      },
+      "provides": [
+        "export default function ProofLab(): JSX.Element"
+      ],
+      "requires": [
+        "export function runRules(input: string): RuleResult",
+        "export function observeRequestsDuring<T>(work: () => T | Promise<T>, countNow?: () => number): Promise<Observed<T>>",
+        "export interface RuleResult { output: string; fired: RuleId[] }",
+        "export function sealState(result: RuleResult | null, phase: 'idle' | 'working' | 'ready', cracked: boolean, blocked: boolean): 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'",
+        "export default function ProvenanceSeal(props: { result: RuleResult; state: 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'; count: number; onCrack: () => void }): JSX.Element"
+      ],
+      "gate": {
+        "run": "npm test && npm run build",
+        "expect": "PASS"
+      },
+      "commit": "T3: Proof Lab page with fixture and falsifiable counter",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "provenance:4",
+      "subsystem": "provenance",
+      "title": "4",
+      "plan": "docs/superpowers/plans/2026-11-28-provenance-seal.md",
+      "depends_on": [],
+      "effort": "low",
+      "files": {
+        "create": [],
+        "modify": [
+          "README.md"
+        ],
+        "test": []
+      },
+      "provides": [
+        "README.md documents the Provenance Seal app with commands, deploy targets and the falsifiable counter"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "npm test && npm run build",
+        "expect": "PASS"
+      },
+      "commit": "T4: README for Provenance Seal",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending",
+      "model_tier": "fast"
     }
   ]
 }
