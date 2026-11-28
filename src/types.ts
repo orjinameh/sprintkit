@@ -16,4 +16,4 @@ export interface AssistantMessage {
   content: string;
 }
 
-export type View = 'dashboard' | 'items' | 'assistant';
+export type View = 'dashboard' | 'items' | 'clarity' | 'assistant';

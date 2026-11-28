@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  AIAssistant, IconPlus, IconSearch, ItemDrawer, ItemsTable, NewItemModal,
+  AIAssistant, ClarityPanel, IconPlus, IconSearch, ItemDrawer, ItemsTable, NewItemModal,
   Sidebar, StatCard, Topbar,
 } from './components';
 import { generateSuggestion } from './lib/ai';
+import { analyzeText, type ClarityResult } from './lib/clarity';
 import { createId, loadItems, saveItems } from './lib/storage';
 import type { AssistantMessage, Item, View } from './types';
 
@@ -25,6 +26,7 @@ export default function App() {
   const [showNew, setShowNew] = useState(false);
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
   const [thinking, setThinking] = useState(false);
+  const [clarity, setClarity] = useState<ClarityResult | null>(null);
 
   useEffect(() => saveItems(items), [items]);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
@@ -62,7 +64,7 @@ export default function App() {
     setThinking(false);
   };
 
-  const title = view === 'dashboard' ? 'Sprint overview' : view === 'items' ? 'Work items' : 'Idea assistant';
+  const title = view === 'dashboard' ? 'Sprint overview' : view === 'items' ? 'Work items' : view === 'clarity' ? 'Clarity' : 'Idea assistant';
 
   return (
     <div className="app-shell">
@@ -106,6 +108,14 @@ export default function App() {
             </div>
             <ItemsTable items={filtered} onSelect={(i) => setSelectedId(i.id)} />
           </section>
+        )}
+
+        {view === 'clarity' && (
+          <ClarityPanel
+            result={clarity}
+            onAnalyze={(text) => setClarity(analyzeText(text))}
+            onCopy={() => clarity && void navigator.clipboard?.writeText(clarity.response)}
+          />
         )}
 
         {view === 'assistant' && <AIAssistant messages={messages} loading={thinking} onSend={sendMessage} />}

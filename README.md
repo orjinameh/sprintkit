@@ -10,7 +10,8 @@ The challenge is unknown until the event begins. This repo solves the boring par
 - work-item CRUD with local persistence
 - search, status/priority filters, detail drawer
 - idea-assistant UI with a swappable `generateSuggestion` function
-- Vitest coverage for persistence helpers
+- **Clarity**: paste messy text → summary, key points, next steps, copy-ready reply
+- Vitest coverage for persistence and Clarity helpers
 
 When the statement drops, replace the placeholder in `src/lib/ai.ts` and reshape the views around the real problem.
 

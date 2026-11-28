@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import type { AssistantMessage, Item, ItemStatus, View } from './types';
+import type { ClarityResult } from './lib/clarity';
 import { relativeTime } from './lib/storage';
 
 type IconProps = { size?: number };
@@ -20,10 +21,12 @@ export const IconMoon = ({ size }: IconProps) => svg(<path d="M21 12.8A9 9 0 1 1
 export const IconTrash = ({ size }: IconProps) => svg(<><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13" /></>, size);
 export const IconClose = ({ size }: IconProps) => svg(<path d="M6 6l12 12M18 6L6 18" />, size);
 export const IconArrow = ({ size }: IconProps) => svg(<path d="M5 12h14m-6-6 6 6-6 6" />, size);
+export const IconClarity = ({ size }: IconProps) => svg(<><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v5h4M10 12h6M10 16h6" /></>, size);
 
 const nav: { id: View; label: string; icon: (p: IconProps) => ReactNode }[] = [
   { id: 'dashboard', label: 'Overview', icon: IconDashboard },
   { id: 'items', label: 'Work items', icon: IconItems },
+  { id: 'clarity', label: 'Clarity', icon: IconClarity },
   { id: 'assistant', label: 'Idea assistant', icon: IconSpark },
 ];
 
@@ -166,6 +169,67 @@ export function AIAssistant({ messages, loading, onSend }: { messages: Assistant
         <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Ask for a plan, a name, a first screen…" aria-label="Message" />
         <button className="primary-button" type="submit" disabled={loading || !text.trim()}><IconArrow size={17} /> Send</button>
       </form>
+    </section>
+  );
+}
+
+export function ClarityPanel({ result, onAnalyze, onCopy }: { result: ClarityResult | null; onAnalyze: (text: string) => void; onCopy: () => void }) {
+  const [text, setText] = useState('');
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (text.trim()) onAnalyze(text.trim());
+  };
+  return (
+    <section className="clarity-panel">
+      <div className="clarity-intro">
+        <div className="spark-badge"><IconClarity size={20} /></div>
+        <h2>Turn noise into a next step</h2>
+        <p>Paste a messy message, complaint, note or report. Get a summary, the key points and a copy-ready reply.</p>
+      </div>
+      <form className="clarity-form" onSubmit={submit}>
+        <textarea
+          value={text}
+          rows={6}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Paste a message, meeting note, support ticket or field report…"
+          aria-label="Text to analyze"
+        />
+        <div className="clarity-actions">
+          <span className="muted">Runs locally — nothing leaves your browser.</span>
+          <button className="primary-button" type="submit" disabled={!text.trim()}><IconClarity size={16} /> Analyze</button>
+        </div>
+      </form>
+      {result && (
+        <div className="clarity-result">
+          <div className="result-head">
+            <h3>Clear output</h3>
+            <span className="pill status-done">{result.source === 'model' ? 'AI' : 'local'}</span>
+          </div>
+          <div className="result-block">
+            <div className="eyebrow">SUMMARY</div>
+            <p>{result.summary}</p>
+          </div>
+          {result.keyPoints.length > 0 && (
+            <div className="result-block">
+              <div className="eyebrow">KEY POINTS</div>
+              <ul>{result.keyPoints.map((p, i) => <li key={i}>{p}</li>)}</ul>
+            </div>
+          )}
+          {result.actions.length > 0 && (
+            <div className="result-block">
+              <div className="eyebrow">NEXT STEPS</div>
+              <ul>{result.actions.map((a, i) => <li key={i}>{a}</li>)}</ul>
+            </div>
+          )}
+          {result.response && (
+            <div className="result-block">
+              <div className="eyebrow">COPY-READY RESPONSE</div>
+              <pre className="response-box">{result.response}</pre>
+              <button className="ghost-button" onClick={onCopy}>Copy response</button>
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }
