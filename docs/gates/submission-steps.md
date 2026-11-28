@@ -30,6 +30,7 @@ Two active automations handle the reveal:
 
 - **2026-12-09T12:35Z** — `aut_223a47c52001QLDhzuY5C4q567` runs `npm run fetch:challenge -- --require-reveal`, quotes the verbatim problem from Devfolio's live GraphQL `hackathons` route and microsite, re-points the Provenance Seal module to it (keeping the motion and observed-proof mechanism where the challenge allows), **updates the existing paste sheet**, then runs `npm test && npm run build` and pushes to `orjinameh/sprintkit`.
 - **2026-12-09T15:00Z** — `aut_223a4953f001SKKm1uOJn65dar` reconciles that paste sheet with the final code, re-verifies both live URLs, records the result in the gate ledger and pushes.
+- **2026-12-09T15:30Z** — `aut_223a5eb64001KPytEIwGMccx6i` re-records the demo against the reshaped app (new script, real browser captures, narration, render and QC). It does not upload and does not resolve the video URL.
 
 Check the repo for a new green commit and read `docs/resources/2026-12-09-promptwaves/challenge.md` before submitting. If either automation stalls, run `npm run fetch:challenge` yourself and quote the fresh candidate before any rewrite.
 
@@ -39,7 +40,7 @@ Devfolio's general judging guide says projects should start when the event begin
 
 Devfolio's verified demo-video rules: **2–4 minutes**, 1080p, no music, voice narration allowed if clear, uploaded via the Hacker Dashboard. This script is 3:10, music off — inside the window.
 
-1. Watch the rendered cut at `demo/out/final.mp4`; QC notes are in demo-script §6 and `demo/qc/report.json`.
+1. Watch the **reveal-era** cut at `demo/out/final.mp4` — the 2026-12-09 automation overwrites the pre-reveal cut. QC notes are in the current demo script §6 and `demo/qc/report.json`. If the automation has not fired yet, do not upload the older cut.
 2. If acceptable, say so explicitly; that is the upload consent. The agent then uploads to **your** logged-in YouTube account as **unlisted** — it must re-read the logged-in account name first and stop on mismatch. A logged-out fetch of the resulting URL must render before the URL is pasted anywhere.
 3. If you prefer to upload yourself: YouTube Studio → Create → Upload video → **Unlisted**; copy the link into `submission-draft.md` and script §7.
 
