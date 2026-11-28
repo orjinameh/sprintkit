@@ -24,3 +24,14 @@ G2 (video + watch + upload) → G3 (draft fields) → G4/G5 (identity + registra
 ## No wallet / faucet / signup gates
 
 The verified GraphQL pack has `sponsor_tiers: []` and no on-chain rule; wallet, faucet, KYC, payment and mainnet gates are N/A and stay untouched. No provider API key is needed — the app is fully local and static.
+
+## Reveal readiness (hardened 2026-11-28)
+
+The first reveal automation referenced a non-existent GraphQL field `getHackathonMicrosite`; the live API returned `field 'getHackathonMicrosite' not found in type: 'query_root'`. It was deleted and replaced:
+
+| Automation | ID | Fires (UTC) | Job |
+|---|---|---|---|
+| Resolve challenge, reshape app, push | `aut_223a47c52001QLDhzuY5C4q567` | 2026-12-09 12:35 | Runs `npm run fetch:challenge -- --require-reveal`, reads the verbatim candidate, reshapes the Next.js app through architect → orchestrator → executors, updates the **existing** paste sheet, tests, commits and pushes |
+| Finalize submission pack | `aut_223a4953f001SKKm1uOJn65dar` | 2026-12-09 15:00 | Reconciles the existing draft with the final code, re-verifies both live URLs, records results here, tests, commits and pushes |
+
+`scripts/fetch-promptwaves-challenge.mjs` uses only the verified `hackathons(where:{slug:{_eq:"promptwaves"}})` route plus the live microsite, labels the known pre-reveal boilerplate explicitly, and refuses to report a fake reveal. Pre-reveal run: `NO_FRESH_CANDIDATE`, 244 participants, 2026-11-28T19:31:28Z. Neither automation fills a platform form, uploads a video or presses Publish.
