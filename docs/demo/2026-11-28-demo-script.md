@@ -85,7 +85,7 @@ Order: title card (`Proof, not a promise.` + `promptwaves · Devfolio`) → S1 �
 | no secret / no address that shouldn't be on screen | all | PASS by construction | no wallet scene, no `.env`, no token, no mainnet address in the app or captures. |
 | per-scene duration within budget | all | PASS | 18/30/34/38/30/30 s exactly, one take each — `demo/captures/report.json`. |
 | total duration within ±10% | all | PASS | composition = 190 s (180 s scenes + 4 s title + 6 s outro), inside 180 ± 18 s; Devfolio requires 2–4 min. |
-| audio present, loudness sane | all | pending final render | `npm run qc` measures EBU R128 and probes the audio stream; report written to `demo/qc/report.json`. |
+| audio present, loudness sane | all | PASS | `demo/out/final.mp4`: AAC stereo 48 kHz, EBU R128 −14.52 LUFS, TP −1.01 dB after two-pass loudnorm; `demo/qc/report.json`. |
 
 ## 7 — Publish block
 
@@ -110,5 +110,5 @@ Order: title card (`Proof, not a promise.` + `promptwaves · Devfolio`) → S1 �
 | 2026-11-28 | narrated — 6 mp3 tracks + 387 real WordBoundary timings | demo-studio |
 | 2026-11-28 | captured — 6/6 scenes, first take, all gate assertions green | demo-studio |
 | 2026-11-28 | fixed a real falsification bug found during capture: Chromium publishes the 404 probe's Resource Timing entry after `await fetch`, so the counter read 0; the falsifying fetch is now counted at initiation (`6abdeee`) | demo-studio |
-| 2026-11-28 | rendered — pending | demo-studio |
+| 2026-11-28 | rendered + loudness-normalized — `demo/out/final.mp4`, 190.016 s, 1920×1080@30, H.264/AAC, −14.52 LUFS; mechanical QC green | demo-studio |
 | 2026-11-28 | watched + upload consent — **PENDING HUMAN** | user |
