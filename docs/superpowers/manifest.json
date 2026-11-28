@@ -65,7 +65,7 @@
         "export interface RuleResult { output: string; fired: RuleId[] }"
       ],
       "gate": {
-        "run": "npm test && npm run build",
+        "run": "test -f components/ProvenanceSeal.tsx && grep -q 'data-state' components/ProvenanceSeal.tsx && npm test && npm run build",
         "expect": "PASS"
       },
       "commit": "T2: Provenance Seal motion and five interaction states",
@@ -103,7 +103,7 @@
         "export default function ProvenanceSeal(props: { result: RuleResult; state: 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'; count: number; onCrack: () => void }): JSX.Element"
       ],
       "gate": {
-        "run": "npm test && npm run build",
+        "run": "test -f components/ProofLab.tsx && grep -q 'Simulate remote call' components/ProofLab.tsx && npm test && npm run build",
         "expect": "PASS"
       },
       "commit": "T3: Proof Lab page with fixture and falsifiable counter",
@@ -130,7 +130,7 @@
       ],
       "requires": [],
       "gate": {
-        "run": "npm test && npm run build",
+        "run": "for h in Overview Features Stack 'Getting started' Commands Deploy Testing 'Design & Motion'; do grep -q \"## $h\" README.md || exit 1; done && npm test && npm run build",
         "expect": "PASS"
       },
       "commit": "T4: README for Provenance Seal",

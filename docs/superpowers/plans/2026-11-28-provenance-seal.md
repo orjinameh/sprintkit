@@ -163,15 +163,11 @@
 **Requires:** export function sealState(result: RuleResult | null, phase: 'idle' | 'working' | 'ready', cracked: boolean, blocked: boolean): 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error' || export interface RuleResult { output: string; fired: RuleId[] }
 
 - [ ] **Step 1: Write the failing contract assertion**
-      ```ts
-      // Append to lib/provenance.test.ts is NOT allowed by this task's Files list;
-      // the contract is asserted by the build gate below via the data-state attribute
-      // emitted by ProvenanceSeal and by the CSS contract check in Step 4.
-      ```
-      Expected: the component file does not exist yet, so `npm run build` fails on the missing import from `app/page.tsx` once Task 3 imports it — confirm by running the gate now.
+      Run: `test -f components/ProvenanceSeal.tsx && grep -q 'data-state' components/ProvenanceSeal.tsx`
+      Expected: FAIL — the component does not exist yet. This is the TDD red step; the contract is `data-state` on the seal root plus the CSS keyframes checked in Step 4.
 
 - [ ] **Step 2: Run to confirm it fails**
-      Run: `npm test && npm run build`
+      Run: `test -f components/ProvenanceSeal.tsx && grep -q 'data-state' components/ProvenanceSeal.tsx`
       Expected: FAIL — `components/ProvenanceSeal.tsx` missing
 
 - [ ] **Step 3: Minimal implementation**
@@ -231,7 +227,7 @@
       .wax-seal:focus-visible, .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
       .seal-crack { position: absolute; width: 120px; height: 120px; pointer-events: none; }
       .seal-crack path { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 1.6; stroke-dasharray: 140; stroke-dashoffset: 140; }
-      .provenance-slip { position: absolute; bottom: 0; width: min(100%, 380px); padding: 1rem 1.2rem; border-radius: 12px; background: var(--surface-1); border: 1px solid var(--line); display: grid; gap: .35rem; transform: translateY(14px) scale(.98); opacity: 0; }
+      .provenance-slip { position: absolute; bottom: 0; width: min(100%, 380px); padding: 1rem 1.2rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: .35rem; transform: translateY(14px) scale(.98); opacity: 0; }
       .slip-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
       .slip-rule { font-size: 1.05rem; color: var(--accent); }
       .slip-count { font-variant-numeric: tabular-nums; }
@@ -253,7 +249,7 @@
       ```
 
 - [ ] **Step 4: Run to confirm it passes**
-      Run: `npm test && npm run build`
+      Run: `test -f components/ProvenanceSeal.tsx && grep -q 'data-state' components/ProvenanceSeal.tsx && npm test && npm run build`
       Expected: PASS — 8 tests, static export, `data-state` and `@keyframes seal-drop` present in `out/index.html` / CSS
 
 - [ ] **Step 5: Commit (kernel-performed — no agent runs this)**
@@ -273,14 +269,12 @@
 **Requires:** export function runRules(input: string): RuleResult || export function observeRequestsDuring<T>(work: () => T | Promise<T>, countNow?: () => number): Promise<Observed<T>> || export interface RuleResult { output: string; fired: RuleId[] } || export function sealState(result: RuleResult | null, phase: 'idle' | 'working' | 'ready', cracked: boolean, blocked: boolean): 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error' || export default function ProvenanceSeal(props: { result: RuleResult; state: 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'; count: number; onCrack: () => void }): JSX.Element
 
 - [ ] **Step 1: Write the failing contract assertion**
-      ```tsx
-      // The page must import ProofLab; until Task 3 creates it the build fails on a missing module.
-      ```
-      Expected: FAIL — module `./ProofLab` not found
+      Run: `test -f components/ProofLab.tsx && grep -q 'Simulate remote call' components/ProofLab.tsx`
+      Expected: FAIL — the Proof Lab component does not exist yet. This is the TDD red step.
 
 - [ ] **Step 2: Run to confirm it fails**
-      Run: `npm test && npm run build`
-      Expected: FAIL — unresolved `@/components/ProofLab`
+      Run: `test -f components/ProofLab.tsx && grep -q 'Simulate remote call' components/ProofLab.tsx`
+      Expected: FAIL — `components/ProofLab.tsx` missing
 
 - [ ] **Step 3: Minimal implementation**
       ```tsx
@@ -379,12 +373,12 @@
       .input-panel { padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 20px; border: 1px solid var(--line); background: var(--surface-2); }
       .toggle { display: inline-flex; align-items: center; gap: .5rem; font-size: .86rem; }
       .toggle input { accent-color: var(--accent); }
-      .output-block { white-space: pre-wrap; word-break: break-word; padding: 1rem; border-radius: 12px; background: var(--surface-1); border: 1px solid var(--line); font-size: .88rem; }
+      .output-block { white-space: pre-wrap; word-break: break-word; padding: 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: .88rem; }
       @media (max-width: 900px) { .proof-grid { grid-template-columns: 1fr; } }
       ```
 
 - [ ] **Step 4: Run to confirm it passes**
-      Run: `npm test && npm run build`
+      Run: `test -f components/ProofLab.tsx && grep -q 'Simulate remote call' components/ProofLab.tsx && npm test && npm run build`
       Expected: PASS — 8 tests, static export, `Simulation` control and seal present in `out/index.html`
 
 - [ ] **Step 5: Commit (kernel-performed — no agent runs this)**
@@ -403,14 +397,12 @@
 **Requires:** none
 
 - [ ] **Step 1: Write the failing contract assertion**
-      ```md
-      Expected headings (schema R1 v1): Overview, Features, Stack, Getting started, Commands, Deploy, Testing, Design & Motion.
-      ```
-      Expected: FAIL — current README still describes the old Clarity analyzer
+      Run: `for h in Overview Features Stack 'Getting started' Commands Deploy Testing 'Design & Motion'; do grep -q "## $h" README.md || exit 1; done`
+      Expected: FAIL — the current README still describes the old Clarity analyzer and lacks the required headings.
 
 - [ ] **Step 2: Run to confirm it fails**
-      Run: `npm test && npm run build`
-      Expected: PASS for code but README contract check fails on missing headings `Design & Motion` and `Testing`
+      Run: `for h in Overview Features Stack 'Getting started' Commands Deploy Testing 'Design & Motion'; do grep -q "## $h" README.md || exit 1; done`
+      Expected: FAIL — `## Testing` and `## Design & Motion` are missing
 
 - [ ] **Step 3: Minimal implementation**
       ```md
@@ -445,7 +437,7 @@
       ```
 
 - [ ] **Step 4: Run to confirm it passes**
-      Run: `npm test && npm run build`
+      Run: `for h in Overview Features Stack 'Getting started' Commands Deploy Testing 'Design & Motion'; do grep -q "## $h" README.md || exit 1; done && npm test && npm run build`
       Expected: PASS — all headings present, 8 tests green, static export built
 
 - [ ] **Step 5: Commit (kernel-performed — no agent runs this)**
