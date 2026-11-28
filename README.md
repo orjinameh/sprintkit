@@ -1,33 +1,28 @@
-# SprintKit
+# Provenance Seal
 
-A polished, zero-backend web workspace for a 24-hour hackathon build. SprintKit turns messy input into a clear plan, then keeps the sprint moving with a lightweight work tracker.
+## Overview
+Transform a messy support thread locally and crack a wax seal to see the exact rule that ran and the number of network requests the browser observed during the transform. The count is observed, never hard-coded; "Simulate remote call" makes the zero falsifiable.
 
-**Live:** https://sprintkit-delta.vercel.app (root domain) · https://orjinameh.github.io/sprintkit/ (GitHub Pages)
-
-Deployments on a root domain build with the default empty `basePath`; GitHub Pages builds with `NEXT_PUBLIC_BASE_PATH=/sprintkit` (set in the workflow).
-
-## What it does
-
-- **Clarity** — paste messy text and get a summary, key points, next steps, and a copy-ready reply. Powered by a local heuristic that can be swapped for a real model call.
-- **Work tracker** — create, edit, search, and filter work items, persisted locally in the browser.
-- **Comfortable shell** — responsive layout with dark/light theming.
+## Features
+- Deterministic local rules with emitted IDs: `QUOTE-STRIP-2`, `SIG-STRIP-1`, `WS-COLLAPSE-1`
+- Transform-scoped request counter with a deliberate falsifying control
+- Five interaction states: empty, transforming, sealed, cracked, error
+- Seeded 1 a.m. support-thread fixture; byte-identical output on rerun
 
 ## Stack
+Next.js 15 App Router · TypeScript strict · React 19 · Vitest 3 · plain CSS · static export
 
-- Next.js 15 (App Router, static `output: 'export'`)
-- React 19 + TypeScript (strict mode)
-- Vitest for unit tests
-- Static site deployed to GitHub Pages
+## Getting started
+`npm install` then `npm run dev`.
 
 ## Commands
+`npm run dev` · `npm test` · `npm run build` · `npm run preview`
 
-```bash
-npm install     # install dependencies
-npm run dev     # local dev server
-npm test        # run unit tests
-npm run build   # typecheck + static production export into out/
-```
+## Deploy
+Root-domain builds use the default empty `basePath`; GitHub Pages builds with `NEXT_PUBLIC_BASE_PATH=/sprintkit` (set in the workflow).
 
-## Adapting to the challenge
+## Testing
+`npm test` runs the Vitest suite; `npx vitest run lib/provenance.test.ts` target-checks the rule engine, observer and state reducer.
 
-SprintKit is a rapid scaffold for **promptwaves** (Dec 9–10, 2026), whose problem statement stays secret until the clock starts. When the challenge drops, reshape the app around the real problem: put the one-sentence problem statement at the top of this README, retitle the panels to match the solution's real workflow, and replace the heuristic in `lib/clarity.ts` with the actual model/API call.
+## Design & Motion
+The signature "Provenance Seal" sequence is a 1 s CSS/SVG keyframe: seal drop → SVG crack → slip unfurl, with a 120 ms reduced-motion crossfade and `data-state` assertions. No submission or demo-video artifacts are part of this repo.
