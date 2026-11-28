@@ -157,6 +157,8 @@ button { cursor: pointer; }
 
 .actions {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 16px;
 }
@@ -189,6 +191,11 @@ button { cursor: pointer; }
 
 .button.ghost {
   background: transparent;
+}
+
+.button.small {
+  padding: 7px 12px;
+  font-size: 13px;
 }
 
 .button.danger {
@@ -418,6 +425,13 @@ button { cursor: pointer; }
 
 .muted {
   color: var(--muted);
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .empty-row {
