@@ -139,6 +139,78 @@
       "allow_empty": false,
       "status": "pending",
       "model_tier": "fast"
+    },
+    {
+      "id": "provenance:5",
+      "subsystem": "provenance",
+      "title": "5",
+      "plan": "docs/superpowers/plans/2026-11-28-provenance-seal.md",
+      "depends_on": [
+        "provenance:1",
+        "provenance:2",
+        "provenance:3"
+      ],
+      "effort": "medium",
+      "files": {
+        "create": [],
+        "modify": [
+          "components/ProofLab.tsx",
+          "components/ProvenanceSeal.tsx",
+          "app/globals.css",
+          "lib/provenance.test.ts"
+        ],
+        "test": []
+      },
+      "provides": [
+        "export default function ProofLab(): JSX.Element (seal rendered from first load)",
+        "all five data-state values reachable including empty and transforming"
+      ],
+      "requires": [
+        "export function sealState(result: RuleResult | null, phase: 'idle' | 'working' | 'ready', cracked: boolean, blocked: boolean): 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'",
+        "export interface RuleResult { output: string; fired: RuleId[] }",
+        "export default function ProvenanceSeal(props: { result: RuleResult; state: 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'; count: number; onCrack: () => void }): JSX.Element",
+        "export default function ProofLab(): JSX.Element"
+      ],
+      "gate": {
+        "run": "grep -q 'seal-placeholder' components/ProvenanceSeal.tsx && grep -q 'result ?? EMPTY_RESULT' components/ProofLab.tsx && npm test && npm run build",
+        "expect": "PASS"
+      },
+      "commit": "T5: reach every seal state from first load",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "provenance:6",
+      "subsystem": "provenance",
+      "title": "6",
+      "plan": "docs/superpowers/plans/2026-11-28-provenance-seal.md",
+      "depends_on": [
+        "provenance:3",
+        "provenance:5"
+      ],
+      "effort": "low",
+      "files": {
+        "create": [],
+        "modify": [
+          "app/page.tsx"
+        ],
+        "test": []
+      },
+      "provides": [
+        "export default function Page(): JSX.Element with ProofLab primary and WorkItems secondary"
+      ],
+      "requires": [
+        "export default function ProofLab(): JSX.Element"
+      ],
+      "gate": {
+        "run": "grep -q 'WorkItems' app/page.tsx && npm test && npm run build",
+        "expect": "PASS"
+      },
+      "commit": "T6: restore work tracker as secondary surface",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
     }
   ]
 }

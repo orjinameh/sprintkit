@@ -443,3 +443,118 @@
 
 - [ ] **Step 5: Commit (kernel-performed — no agent runs this)**
       Message: `T4: README for Provenance Seal`
+
+---
+
+### Task 5: Reach every seal state from first load
+
+**Files:**
+- Modify: `components/ProofLab.tsx`
+- Modify: `components/ProvenanceSeal.tsx`
+- Modify: `app/globals.css`
+- Modify: `lib/provenance.test.ts`
+
+**Depends on:** Task 1, Task 2, Task 3
+**Effort:** medium
+**Provides:** export default function ProofLab(): JSX.Element (seal rendered from first load) || all five data-state values reachable including empty and transforming
+**Requires:** export function sealState(result: RuleResult | null, phase: 'idle' | 'working' | 'ready', cracked: boolean, blocked: boolean): 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error' || export interface RuleResult { output: string; fired: RuleId[] } || export default function ProvenanceSeal(props: { result: RuleResult; state: 'empty' | 'transforming' | 'sealed' | 'cracked' | 'error'; count: number; onCrack: () => void }): JSX.Element || export default function ProofLab(): JSX.Element
+
+- [ ] **Step 1: Write the failing contract assertion**
+      Run: `grep -q 'seal-placeholder' components/ProvenanceSeal.tsx && grep -q 'result ?? EMPTY_RESULT' components/ProofLab.tsx`
+      Expected: FAIL — neither the placeholder copy nor the always-rendered seal exists yet. Also append these two tests to `lib/provenance.test.ts`:
+      ```ts
+      it('maps a null result in the working phase to transforming', () => {
+        expect(sealState(null, 'working', false, false)).toBe('transforming');
+      });
+      it('keeps empty when there is no result and no work', () => {
+        expect(sealState(null, 'idle', false, false)).toBe('empty');
+      });
+      ```
+
+- [ ] **Step 2: Run to confirm it fails**
+      Run: `grep -q 'seal-placeholder' components/ProvenanceSeal.tsx && grep -q 'result ?? EMPTY_RESULT' components/ProofLab.tsx`
+      Expected: FAIL — `components/ProvenanceSeal.tsx` has no placeholder copy
+
+- [ ] **Step 3: Minimal implementation**
+      In `components/ProofLab.tsx`, add immediately after the `SAMPLE` constant:
+      ```tsx
+      const EMPTY_RESULT: RuleResult = { output: '', fired: [] };
+      ```
+      Replace the conditional seal block (`{result ? (<ProvenanceSeal ... />) : null}`) with an always-rendered seal:
+      ```tsx
+      <ProvenanceSeal result={result ?? EMPTY_RESULT} state={state} count={count} onCrack={() => setCracked(true)} />
+      ```
+      In `components/ProvenanceSeal.tsx`, insert inside `.seal-stage`, before the wax-seal button:
+      ```tsx
+      {state === 'empty' || state === 'transforming' ? (
+        <p className="seal-placeholder" role="status">
+          {state === 'empty' ? 'No transform yet — load the sample or paste a thread.' : 'Reading local rules…'}
+        </p>
+      ) : null}
+      ```
+      Change the `.provenance-slip` div so it renders only when `state === 'cracked' || state === 'error'` (wrap the existing div in that condition; keep its contents unchanged).
+      Append to `app/globals.css`:
+      ```css
+      .seal-placeholder { position: absolute; top: 1rem; left: 0; right: 0; text-align: center; color: var(--muted); font-size: .9rem; }
+      .seal-panel[data-state='empty'] .wax-seal,
+      .seal-panel[data-state='transforming'] .wax-seal { opacity: .45; }
+      ```
+
+- [ ] **Step 4: Run to confirm it passes**
+      Run: `grep -q 'seal-placeholder' components/ProvenanceSeal.tsx && grep -q 'result ?? EMPTY_RESULT' components/ProofLab.tsx && npm test && npm run build`
+      Expected: PASS — 26 tests, static export, `data-state="empty"` in `out/index.html`
+
+- [ ] **Step 5: Commit (kernel-performed — no agent runs this)**
+      Message: `T5: reach every seal state from first load`
+
+---
+
+### Task 6: Restore the work tracker as a secondary surface
+
+**Files:**
+- Modify: `app/page.tsx`
+
+**Depends on:** Task 3, Task 5
+**Effort:** low
+**Provides:** export default function Page(): JSX.Element with ProofLab primary and WorkItems secondary
+**Requires:** export default function ProofLab(): JSX.Element
+
+- [ ] **Step 1: Write the failing contract assertion**
+      Run: `grep -q 'WorkItems' app/page.tsx`
+      Expected: FAIL — the tracker was removed from the page by Task 3.
+
+- [ ] **Step 2: Run to confirm it fails**
+      Run: `grep -q 'WorkItems' app/page.tsx`
+      Expected: FAIL — `WorkItems` is not imported or rendered
+
+- [ ] **Step 3: Minimal implementation**
+      Modify `app/page.tsx` to import and render `WorkItems` below `ProofLab`, leaving the existing `main.app-shell`, `header.topbar` and all ProofLab markup untouched:
+      ```tsx
+      import ProofLab from '@/components/ProofLab';
+      import WorkItems from '@/components/WorkItems';
+
+      export default function Page() {
+        return (
+          <main className="app-shell">
+            <header className="topbar">
+              <div>
+                <p className="eyebrow">Provenance Seal</p>
+                <h1>Proof, not a promise.</h1>
+                <p className="lede">Transform a messy thread locally, then crack the seal to see the exact rule and the requests the browser actually observed.</p>
+              </div>
+            </header>
+            <ProofLab />
+            <div className="dashboard-grid secondary-surface">
+              <WorkItems />
+            </div>
+          </main>
+        );
+      }
+      ```
+
+- [ ] **Step 4: Run to confirm it passes**
+      Run: `grep -q 'WorkItems' app/page.tsx && npm test && npm run build`
+      Expected: PASS — 26 tests, static export, tracker markup present in `out/index.html`
+
+- [ ] **Step 5: Commit (kernel-performed — no agent runs this)**
+      Message: `T6: restore work tracker as secondary surface`
