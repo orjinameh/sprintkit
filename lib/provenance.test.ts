@@ -51,4 +51,10 @@ describe('sealState', () => {
     expect(sealState(result, 'ready', false, false)).toBe('sealed');
     expect(sealState(result, 'ready', true, false)).toBe('cracked');
   });
+  it('maps a null result in the working phase to transforming', () => {
+    expect(sealState(null, 'working', false, false)).toBe('transforming');
+  });
+  it('keeps empty when there is no result and no work', () => {
+    expect(sealState(null, 'idle', false, false)).toBe('empty');
+  });
 });

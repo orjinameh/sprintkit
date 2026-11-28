@@ -6,6 +6,8 @@ import ProvenanceSeal from '@/components/ProvenanceSeal';
 
 const SAMPLE = `hey!! our order #4821    was supposed to arrive Tuesday but it still hasnt shown up... tracking says "delivered to front desk" but nobody here got anything. we need this for a client demo on Friday so this is kind of urgent??? can someone please confirm where the package is and send a replacement asap?\n> older thread\nSent from my phone`;
 
+const EMPTY_RESULT: RuleResult = { output: '', fired: [] };
+
 export default function ProofLab() {
   const [input, setInput] = useState('');
   const [result, setResult] = useState<RuleResult | null>(null);
@@ -61,9 +63,7 @@ export default function ProofLab() {
         <p className="hint">Observed requests: {count} · Rules are emitted by the code that ran.</p>
         {result ? <pre className="output-block">{result.output}</pre> : null}
       </section>
-      {result ? (
-        <ProvenanceSeal result={result} state={state} count={count} onCrack={() => setCracked(true)} />
-      ) : null}
+      <ProvenanceSeal result={result ?? EMPTY_RESULT} state={state} count={count} onCrack={() => setCracked(true)} />
     </div>
   );
 }

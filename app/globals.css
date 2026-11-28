@@ -920,3 +920,6 @@ select.input:focus,
 .toggle input { accent-color: var(--accent); }
 .output-block { white-space: pre-wrap; word-break: break-word; padding: 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: .88rem; }
 @media (max-width: 900px) { .proof-grid { grid-template-columns: 1fr; } }
+.seal-placeholder { position: absolute; top: 1rem; left: 0; right: 0; text-align: center; color: var(--muted); font-size: .9rem; }
+.seal-panel[data-state='empty'] .wax-seal,
+.seal-panel[data-state='transforming'] .wax-seal { opacity: .45; }

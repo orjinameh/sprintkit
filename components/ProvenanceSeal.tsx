@@ -19,6 +19,11 @@ export default function ProvenanceSeal({ result, state, count, onCrack }: Props)
         <p className="panel-copy">Crack the seal to see which rule ran and what the browser actually observed.</p>
       </div>
       <div className="seal-stage">
+        {state === 'empty' || state === 'transforming' ? (
+          <p className="seal-placeholder" role="status">
+            {state === 'empty' ? 'No transform yet — load the sample or paste a thread.' : 'Reading local rules…'}
+          </p>
+        ) : null}
         <button
           type="button"
           className="wax-seal"
@@ -31,12 +36,14 @@ export default function ProvenanceSeal({ result, state, count, onCrack }: Props)
         <svg className="seal-crack" viewBox="0 0 100 100" aria-hidden="true">
           <path d="M50 4 L44 38 L58 56 L48 96" />
         </svg>
-        <div className="provenance-slip" role="status" aria-live="polite">
-          <span className="slip-label">Transform record</span>
-          <code className="slip-rule">{firstRule}</code>
-          <span className="slip-count">{count} requests during this transform</span>
-          <strong className="slip-stamp">{state === 'error' ? 'NOT CERTIFIED' : 'verified locally'}</strong>
-        </div>
+        {state === 'cracked' || state === 'error' ? (
+          <div className="provenance-slip" role="status" aria-live="polite">
+            <span className="slip-label">Transform record</span>
+            <code className="slip-rule">{firstRule}</code>
+            <span className="slip-count">{count} requests during this transform</span>
+            <strong className="slip-stamp">{state === 'error' ? 'NOT CERTIFIED' : 'verified locally'}</strong>
+          </div>
+        ) : null}
       </div>
       <p className="seal-rule-list">Rules fired: {result.fired.length > 0 ? result.fired.join(' · ') : 'none'}</p>
     </section>
