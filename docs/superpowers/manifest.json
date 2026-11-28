@@ -1,0 +1,64 @@
+{
+  "tasks": [
+    {
+      "id": "T1",
+      "depends_on": [],
+      "files": ["package.json", "tsconfig.json", "next.config.ts", "next-env.d.ts", "app/layout.tsx", "app/page.tsx", "app/globals.css", ".gitignore"],
+      "gate": "npm install && npm run build",
+      "effort": "low",
+      "model_tier": "fast",
+      "provides": ["package.json scripts {dev,build,test}; next.config.ts with output export and basePath; app/layout.tsx; app/page.tsx; app/globals.css"],
+      "requires": [],
+      "commit": "T1: Next.js foundation with static export",
+      "human_gate": false
+    },
+    {
+      "id": "T2",
+      "depends_on": ["T1"],
+      "files": ["lib/clarity.ts", "lib/clarity.test.ts"],
+      "gate": "npx vitest run lib/clarity.test.ts",
+      "effort": "medium",
+      "model_tier": "standard",
+      "provides": ["export interface ClarityResult { summary: string; keyPoints: string[]; actions: string[]; response: string; source: 'local-heuristic' | 'model' }; export function analyzeText(input: string): ClarityResult"],
+      "requires": [],
+      "commit": "T2: Clarity analysis engine with tests",
+      "human_gate": false
+    },
+    {
+      "id": "T3",
+      "depends_on": ["T1"],
+      "files": ["lib/storage.ts", "lib/storage.test.ts", "lib/types.ts"],
+      "gate": "npx vitest run lib/storage.test.ts",
+      "effort": "low",
+      "model_tier": "fast",
+      "provides": ["export type ItemStatus = 'new' | 'in-progress' | 'done'; export interface Item {...}; export function loadItems(): Item[]; export function saveItems(items: Item[]): void; export function createId(): string; export function relativeTime(iso: string): string"],
+      "requires": [],
+      "commit": "T3: Storage helpers with tests",
+      "human_gate": false
+    },
+    {
+      "id": "T4",
+      "depends_on": ["T2", "T3"],
+      "files": ["app/page.tsx", "components/ClarityPanel.tsx", "components/WorkItems.tsx", "app/globals.css"],
+      "gate": "npm test && npm run build",
+      "effort": "medium",
+      "model_tier": "standard",
+      "provides": ["app/page.tsx renders ClarityPanel + work-item dashboard with search, theme toggle, and seeded items"],
+      "requires": ["export interface ClarityResult { summary: string; keyPoints: string[]; actions: string[]; response: string; source: 'local-heuristic' | 'model' }; export function analyzeText(input: string): ClarityResult", "export type ItemStatus = 'new' | 'in-progress' | 'done'; export interface Item {...}; export function loadItems(): Item[]; export function saveItems(items: Item[]): void; export function createId(): string; export function relativeTime(iso: string): string"],
+      "commit": "T4: Clarity UI, work items and theme toggle",
+      "human_gate": false
+    },
+    {
+      "id": "T5",
+      "depends_on": ["T4"],
+      "files": [".github/workflows/ci-deploy.yml", "README.md"],
+      "gate": "npm test && npm run build",
+      "effort": "low",
+      "model_tier": "fast",
+      "provides": [".github/workflows/ci-deploy.yml", "README.md"],
+      "requires": [],
+      "commit": "T5: CI, Pages deploy and README",
+      "human_gate": false
+    }
+  ]
+}
