@@ -1,0 +1,23 @@
+{
+  "name": "provenance-seal-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "browser": "playwright install chromium --with-deps",
+    "capture": "node src/capture.mjs",
+    "narrate": "python3 src/narrate.py",
+    "render": "remotion render src/index.ts ProvenanceSealDemo out/final.mp4 --codec=h264",
+    "qc": "node src/qc.mjs"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "mediabunny": "1.66.5",
+    "playwright": "1.65.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.547"
+  }
+}

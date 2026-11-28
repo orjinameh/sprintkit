@@ -6,6 +6,11 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 *.local
+demo/out/
+demo/captures/
+demo/audio/
+demo/qc/
+demo/.remotion/
 .env
 .env.*
 !.env.example
