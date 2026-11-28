@@ -11,6 +11,8 @@ demo/captures/
 demo/audio/
 demo/qc/
 demo/.remotion/
+demo/.venv/
+demo/public/
 .env
 .env.*
 !.env.example

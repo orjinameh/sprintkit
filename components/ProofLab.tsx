@@ -1,7 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { observeRequestsDuring, runRules, sealState, type RuleResult } from '@/lib/provenance';
+import {
+  instrumentedCount,
+  instrumentedFetch,
+  observeRequestsDuring,
+  resourceCount,
+  runRules,
+  sealState,
+  type RuleResult,
+} from '@/lib/provenance';
 import ProvenanceSeal from '@/components/ProvenanceSeal';
 
 const SAMPLE = `hey!! our order #4821    was supposed to arrive Tuesday but it still hasnt shown up... tracking says "delivered to front desk" but nobody here got anything. we need this for a client demo on Friday so this is kind of urgent??? can someone please confirm where the package is and send a replacement asap?\n> older thread\nSent from my phone`;
@@ -24,10 +32,10 @@ export default function ProofLab() {
     setBlocked(false);
     const observed = await observeRequestsDuring(async () => {
       if (simulateRemote) {
-        await fetch(`/__probe?t=${Date.now()}`);
+        await instrumentedFetch(`/__probe?t=${Date.now()}`);
       }
       return runRules(input);
-    });
+    }, simulateRemote ? instrumentedCount : resourceCount);
     setResult(observed.result);
     setCount(observed.count);
     setPhase('ready');

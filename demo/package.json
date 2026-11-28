@@ -6,9 +6,12 @@
   "scripts": {
     "browser": "playwright install chromium --with-deps",
     "capture": "node src/capture.mjs",
-    "narrate": "python3 src/narrate.py",
-    "render": "remotion render src/index.ts ProvenanceSealDemo out/final.mp4 --codec=h264",
-    "qc": "node src/qc.mjs"
+    "tts-setup": "python3 -m venv .venv && .venv/bin/pip install -q edge-tts==7.3.1",
+    "narrate": ".venv/bin/python3 src/narrate.py",
+    "sync": "node src/sync-public.mjs",
+    "render": "npm run sync && remotion render src/index.ts ProvenanceSealDemo out/final.mp4 --codec=h264",
+    "qc": "node src/qc.mjs",
+    "cover": "node src/cover.mjs"
   },
   "dependencies": {
     "@remotion/captions": "4.0.547",

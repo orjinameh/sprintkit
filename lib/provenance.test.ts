@@ -1,5 +1,12 @@
-import { describe, expect, it } from 'vitest';
-import { observeRequestsDuring, runRules, sealState } from './provenance';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  instrumentedCount,
+  instrumentedFetch,
+  observeRequestsDuring,
+  resetInstrumentedCount,
+  runRules,
+  sealState,
+} from './provenance';
 
 describe('runRules', () => {
   it('strips quoted replies and emits QUOTE-STRIP-2', () => {
@@ -37,6 +44,23 @@ describe('observeRequestsDuring', () => {
     let n = 9;
     const seen = await observeRequestsDuring(() => 1, () => --n);
     expect(seen.count).toBe(0);
+  });
+  it('counts a real fetch at initiation, before Resource Timing publishes its entry', async () => {
+    resetInstrumentedCount();
+    const fakeFetch = vi.fn().mockResolvedValue(new Response('ok'));
+    vi.stubGlobal('fetch', fakeFetch);
+    try {
+      const seen = await observeRequestsDuring(
+        async () => instrumentedFetch('/__probe?t=1').then(() => runRules('hello   there')),
+        instrumentedCount,
+      );
+      expect(fakeFetch).toHaveBeenCalledTimes(1);
+      expect(seen.count).toBe(1);
+      expect(seen.result.fired).toContain('WS-COLLAPSE-1');
+    } finally {
+      vi.unstubAllGlobals();
+      resetInstrumentedCount();
+    }
   });
 });
 

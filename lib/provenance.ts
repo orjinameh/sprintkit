@@ -29,11 +29,30 @@ export interface Observed<T> {
   count: number;
 }
 
-function resourceCount(): number {
+export function resourceCount(): number {
   if (typeof performance === 'undefined' || typeof performance.getEntriesByType !== 'function') {
     return 0;
   }
   return performance.getEntriesByType('resource').length;
+}
+
+// Resource Timing entries for a fetch are published asynchronously by Chromium —
+// often AFTER `await fetch()` resolves. Reading performance entries immediately
+// would therefore miss the very request that must falsify the seal. Count the
+// real fetch at initiation instead; this is an observation, not a hard-coded flag.
+let instrumentedHits = 0;
+
+export function resetInstrumentedCount(): void {
+  instrumentedHits = 0;
+}
+
+export function instrumentedCount(): number {
+  return instrumentedHits;
+}
+
+export function instrumentedFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  instrumentedHits += 1;
+  return fetch(input, init);
 }
 
 export async function observeRequestsDuring<T>(

@@ -31,13 +31,13 @@ Internal allocation only (kit doctrine, **not** the event rubric): relatable pro
 
 | # | item | how to verify | ✓ |
 |---|---|---|---|
-| 1 | App running — `python3 -m http.server 3000 -d out` from repo root | `curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/` → 200 and headline present | |
-| 2 | Demo data — seeded order-#4821 support thread via **Try sample**; deterministic rule IDs `QUOTE-STRIP-2`, `SIG-STRIP-1`, `WS-COLLAPSE-1` | `npx vitest run lib/provenance.test.ts` green; fixture text visible after click | |
-| 3 | Wallet state — N/A (no sponsor SDK, no on-chain submission rule for this event) | GraphQL pack `sponsor_tiers: []`; no wallet scene in shot list | |
-| 4 | Browser hygiene — fresh Playwright Chromium context, 1920×1080, 100% zoom, no extensions | `browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 })` | |
-| 5 | Desktop hygiene — headless capture; no desktop/window recording; no secret or token reachable on screen | shot list drivers are `screencast` only; `.env` absent from repo; QC hard check | |
-| 6 | Capture toolchain — extended tollgate card green (live re-verified pins) | `docs/tollgate/2026-11-28-tollgate.md`: ffmpeg, Chromium/Playwright, edge-tts, Remotion | |
-| 7 | Assets — title text `Proof, not a promise.`; outro repo URL `https://github.com/orjinameh/sprintkit`; music file N/A (off) | `app/page.tsx` headline; repo URL public via `gh repo view` | |
+| 1 | App running — `python3 -m http.server 3000 -d out` from repo root | `curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/` → 200 and headline present | ✓ static export served on port 3199 with `Provenance Seal` in HTML |
+| 2 | Demo data — seeded order-#4821 support thread via **Try sample**; deterministic rule IDs `QUOTE-STRIP-2`, `SIG-STRIP-1`, `WS-COLLAPSE-1` | `npx vitest run lib/provenance.test.ts` green; fixture text visible after click | ✓ 30/30 tests green; capture gate asserts output + emitted IDs |
+| 3 | Wallet state — N/A (no sponsor SDK, no on-chain submission rule for this event) | GraphQL pack `sponsor_tiers: []`; no wallet scene in shot list | ✓ N/A |
+| 4 | Browser hygiene — fresh Playwright Chromium context, 1920×1080, 100% zoom, no extensions | `browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 })` | ✓ Chromium 159.0.8154.6, new context per take |
+| 5 | Desktop hygiene — headless capture; no desktop/window recording; no secret or token reachable on screen | shot list drivers are `screencast` only; `.env` absent from repo; QC hard check | ✓ headless only; no wallet/native capture |
+| 6 | Capture toolchain — extended tollgate card green (live re-verified pins) | `docs/tollgate/2026-11-28-tollgate.md`: ffmpeg, Chromium/Playwright, edge-tts, Remotion | ✓ ffmpeg 6.1.1/libx264, edge-tts 7.3.1, Remotion 4.0.547 |
+| 7 | Assets — title text `Proof, not a promise.`; outro repo URL `https://github.com/orjinameh/sprintkit`; music file N/A (off) | `app/page.tsx` headline; repo URL public via `gh repo view` | ✓ repo PUBLIC; music off |
 
 ## 3 — Shot list
 
