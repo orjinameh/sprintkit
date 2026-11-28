@@ -30,6 +30,17 @@ npm run render             # sync → out/final.mp4 (1920×1080, 30 fps, h264)
 npm run qc                 # qc/report.json + qc/scene_*.jpg
 ```
 
+Loudness normalization (run once, after `npm run render`, before final QC):
+
+```
+ffmpeg -y -i out/final.mp4 -af 'loudnorm=I=-14:TP=-2.0:LRA=11:measured_I=<qc measured_I>:measured_LRA=<qc measured_LRA>:measured_TP=<qc measured_TP>:measured_thresh=<qc measured_thresh>:linear=false' -c:v copy out/final_normalized.mp4
+mv out/final_normalized.mp4 out/final.mp4
+npm run qc
+```
+
+`linear=false` is deliberate: `linear=true` cannot reach −14 LUFS when the measured true peak is
+only ~0.6 dB below the −1.5 dB ceiling. The applied pass measured −14.52 LUFS / −1.01 dBTP.
+
 `capture.mjs` serves `../out` on a dedicated port (3199 — 3100 is occupied by a stale next-server),
 runs each scene up to three takes with hard gate assertions, and re-encodes each `page.screencast`
 webm to constant-fps H.264 with libx264. S5 runs under `reducedMotion: 'reduce'`.
