@@ -913,3 +913,10 @@ select.input:focus,
   .seal-panel[data-state='cracked'] .provenance-slip { animation-duration: 120ms; animation-delay: 0ms; }
   .seal-crack { display: none; }
 }
+
+.proof-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.input-panel { padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 20px; border: 1px solid var(--line); background: var(--surface-2); }
+.toggle { display: inline-flex; align-items: center; gap: .5rem; font-size: .86rem; }
+.toggle input { accent-color: var(--accent); }
+.output-block { white-space: pre-wrap; word-break: break-word; padding: 1rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: .88rem; }
+@media (max-width: 900px) { .proof-grid { grid-template-columns: 1fr; } }
